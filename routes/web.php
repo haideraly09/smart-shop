@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\SaleController;
 
 
 Route::get('/', function () {
@@ -27,6 +28,11 @@ Route::middleware(['auth', 'admin'])
     ->name('admin.')
     ->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+
+        Route::middleware('auth')->group(function () {
+    Route::get('/sales/create', [SaleController::class, 'create'])->name('sales.create');
+});
     });
 
     Route::middleware(['auth', 'admin'])
@@ -39,7 +45,10 @@ Route::middleware(['auth', 'admin'])
 
           Route::resource('suppliers', SupplierController::class)->except('show');
           Route::resource('products', ProductController::class)->except('show');
+
+          
     });
+ 
 
   
 
