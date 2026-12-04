@@ -85,8 +85,20 @@ class SaleController extends Controller
         ->with('success', 'Sale ho gayi: ' . $sale->invoice_no);
 }
 
+public function index()
+{
+    $sales = Sale::with('user')
+        ->withCount('items')
+        ->latest()
+        ->paginate(10);
+
+    return view('admin.sales.index', compact('sales'));
+}
+
 public function show(Sale $sale)
 {
-    return "Sale {$sale->invoice_no} save ho gayi. Total: {$sale->total}";
+    $sale->load(['user', 'items.product']);
+
+    return view('admin.sales.show', compact('sale'));
 }
 }

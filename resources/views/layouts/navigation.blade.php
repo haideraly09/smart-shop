@@ -10,30 +10,31 @@
                     </a>
                 </div>
 
-                <!-- Navigation Links -->
+                <!-- Navigation Links (Desktop) -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
 
-@if (auth()->user()->role === 'admin')
-    <x-nav-link :href="route('admin.products.index')" :active="request()->routeIs('admin.products.*')">
-        Products
-    </x-nav-link>
-    <x-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.*')">
-        Categories
-    </x-nav-link>
-    <x-nav-link :href="route('admin.brands.index')" :active="request()->routeIs('admin.brands.*')">
-        Brands
-    </x-nav-link>
-    <x-nav-link :href="route('admin.suppliers.index')" :active="request()->routeIs('admin.suppliers.*')">
-        Suppliers
-    </x-nav-link>
-@endif
+                    <x-nav-link :href="route('sales.index')" :active="request()->routeIs('sales.*')">
+                        {{ __('Sales') }}
+                    </x-nav-link>
 
-
+                    @if (auth()->user()?->role === 'admin')
+                        <x-nav-link :href="route('admin.products.index')" :active="request()->routeIs('admin.products.*')">
+                            {{ __('Products') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.*')">
+                            {{ __('Categories') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.brands.index')" :active="request()->routeIs('admin.brands.*')">
+                            {{ __('Brands') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.suppliers.index')" :active="request()->routeIs('admin.suppliers.*')">
+                            {{ __('Suppliers') }}
+                        </x-nav-link>
+                    @endif
                 </div>
-
             </div>
 
             <!-- Settings Dropdown -->
@@ -88,6 +89,25 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('sales.index')" :active="request()->routeIs('sales.*')">
+                {{ __('Sales') }}
+            </x-responsive-nav-link>
+
+            @if (auth()->user()?->role === 'admin')
+                <x-responsive-nav-link :href="route('admin.products.index')" :active="request()->routeIs('admin.products.*')">
+                    {{ __('Products') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.*')">
+                    {{ __('Categories') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.brands.index')" :active="request()->routeIs('admin.brands.*')">
+                    {{ __('Brands') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.suppliers.index')" :active="request()->routeIs('admin.suppliers.*')">
+                    {{ __('Suppliers') }}
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->
