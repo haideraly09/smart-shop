@@ -7,6 +7,7 @@ use App\Http\Requests\StoreStockInRequest;
 use App\Models\Product;
 use App\Models\StockMovement;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
 
 class StockController extends Controller
 {
@@ -38,4 +39,16 @@ class StockController extends Controller
         return redirect()->route('admin.stock.create')
             ->with('success', 'Stock barh gaya.');
     }
+    public function index(Request $request)
+{
+    $type = $request->query('type');
+
+    $movements = StockMovement::with(['product', 'user'])
+        ->when(in_array($type, ['in', 'out', 'adjust']), fn ($q) => $q->where('type', $type))
+        ->latest()
+        ->paginate(15)
+        ->withQueryString();
+
+    return view('admin.stock.index', compact('movements', 'type'));
+}
 }

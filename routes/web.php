@@ -33,6 +33,7 @@ Route::middleware(['auth', 'admin'])
 
         Route::middleware('auth')->group(function () {
     Route::get('/sales/create', [SaleController::class, 'create'])->name('sales.create');
+    Route::get('stock', [StockController::class, 'index'])->name('stock.index');
 
 
 

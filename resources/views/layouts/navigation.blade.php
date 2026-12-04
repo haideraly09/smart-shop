@@ -24,8 +24,11 @@
                         <x-nav-link :href="route('admin.products.index')" :active="request()->routeIs('admin.products.*')">
                             {{ __('Products') }}
                         </x-nav-link>
-                        <x-nav-link :href="route('admin.stock.create')" :active="request()->routeIs('admin.stock.*')">
+                        <x-nav-link :href="route('admin.stock.create')" :active="request()->routeIs('admin.stock.create')">
                             {{ __('Stock In') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.stock.index')" :active="request()->routeIs('admin.stock.index')">
+                            {{ __('Stock History') }}
                         </x-nav-link>
                         <x-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.*')">
                             {{ __('Categories') }}
@@ -101,8 +104,11 @@
                 <x-responsive-nav-link :href="route('admin.products.index')" :active="request()->routeIs('admin.products.*')">
                     {{ __('Products') }}
                 </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('admin.stock.create')" :active="request()->routeIs('admin.stock.*')">
+                <x-responsive-nav-link :href="route('admin.stock.create')" :active="request()->routeIs('admin.stock.create')">
                     {{ __('Stock In') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.stock.index')" :active="request()->routeIs('admin.stock.index')">
+                    {{ __('Stock History') }}
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.*')">
                     {{ __('Categories') }}
