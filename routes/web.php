@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SaleController;
+use App\Http\Controllers\Admin\StockController;
 
 
 Route::get('/', function () {
@@ -48,6 +49,9 @@ Route::middleware(['auth', 'admin'])
 
           Route::resource('suppliers', SupplierController::class)->except('show');
           Route::resource('products', ProductController::class)->except('show');
+
+          Route::get('stock/create', [StockController::class, 'create'])->name('stock.create');
+Route::post('stock', [StockController::class, 'store'])->name('stock.store');
 
           
     });
