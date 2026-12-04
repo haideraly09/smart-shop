@@ -17,7 +17,7 @@
                     </div>
                 @endif
 
-                <form method="POST" action="#" id="sale-form">
+                <form method="POST" action="{{ route('sales.store') }}" id="sale-form">
                     @csrf
 
                     <div class="grid grid-cols-2 gap-4 mb-6">

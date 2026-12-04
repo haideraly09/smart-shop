@@ -32,6 +32,9 @@ Route::middleware(['auth', 'admin'])
 
         Route::middleware('auth')->group(function () {
     Route::get('/sales/create', [SaleController::class, 'create'])->name('sales.create');
+
+
+
 });
     });
 
@@ -48,6 +51,12 @@ Route::middleware(['auth', 'admin'])
 
           
     });
+
+    Route::middleware('auth')->group(function () {
+    Route::get('/sales/create', [SaleController::class, 'create'])->name('sales.create');
+    Route::post('/sales', [SaleController::class, 'store'])->name('sales.store');
+    Route::get('/sales/{sale}', [SaleController::class, 'show'])->name('sales.show');
+});
  
 
   
