@@ -30,6 +30,9 @@
                         <x-nav-link :href="route('admin.stock.index')" :active="request()->routeIs('admin.stock.index')">
                             {{ __('Stock History') }}
                         </x-nav-link>
+                        <x-nav-link :href="route('admin.staff.index')" :active="request()->routeIs('admin.staff.*')">
+                            {{ __('Staff') }}
+                        </x-nav-link>
                         <x-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.*')">
                             {{ __('Categories') }}
                         </x-nav-link>
@@ -109,6 +112,9 @@
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('admin.stock.index')" :active="request()->routeIs('admin.stock.index')">
                     {{ __('Stock History') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.staff.index')" :active="request()->routeIs('admin.staff.*')">
+                    {{ __('Staff') }}
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.*')">
                     {{ __('Categories') }}

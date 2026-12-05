@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SaleController;
 use App\Http\Controllers\Admin\StockController;
+use App\Http\Controllers\Admin\StaffController;
 
 
 Route::get('/', function () {
@@ -34,6 +35,10 @@ Route::middleware(['auth', 'admin'])
         Route::middleware('auth')->group(function () {
     Route::get('/sales/create', [SaleController::class, 'create'])->name('sales.create');
     Route::get('stock', [StockController::class, 'index'])->name('stock.index');
+
+    Route::resource('staff', StaffController::class)
+    ->except('show')
+    ->parameters(['staff' => 'staff']);
 
 
 
