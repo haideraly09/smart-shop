@@ -72,15 +72,20 @@
                                 </td>
                                 <td class="py-2">
                                     <div class="flex gap-3">
-                                        <a href="{{ route('admin.products.edit', $product) }}"
-                                           class="text-blue-600">Edit</a>
-                                        <form method="POST"
-                                              action="{{ route('admin.products.destroy', $product) }}"
-                                              onsubmit="return confirm('Pakka delete karna hai?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button class="text-red-600">Delete</button>
-                                        </form>
+                                        @can('update', $product)
+                                            <a href="{{ route('admin.products.edit', $product) }}"
+                                               class="text-blue-600">Edit</a>
+                                        @endcan
+
+                                        @can('delete', $product)
+                                            <form method="POST"
+                                                  action="{{ route('admin.products.destroy', $product) }}"
+                                                  onsubmit="return confirm('Pakka delete karna hai?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button class="text-red-600">Delete</button>
+                                            </form>
+                                        @endcan
                                     </div>
                                 </td>
                             </tr>

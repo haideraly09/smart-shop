@@ -103,7 +103,7 @@
                 {{ __('Sales') }}
             </x-responsive-nav-link>
 
-            @if (auth()->user()?->role === 'admin')
+            @can('admin')
                 <x-responsive-nav-link :href="route('admin.products.index')" :active="request()->routeIs('admin.products.*')">
                     {{ __('Products') }}
                 </x-responsive-nav-link>
@@ -125,7 +125,7 @@
                 <x-responsive-nav-link :href="route('admin.suppliers.index')" :active="request()->routeIs('admin.suppliers.*')">
                     {{ __('Suppliers') }}
                 </x-responsive-nav-link>
-            @endif
+            @endcan
         </div>
 
         <!-- Responsive Settings Options -->

@@ -78,6 +78,7 @@ public function index(Request $request)
 
         return redirect()->route('admin.products.index')
             ->with('success', 'Product update ho gaya.');
+            $this->authorize('update', $product);
     }
 
     public function destroy(Product $product)
