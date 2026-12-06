@@ -67,10 +67,10 @@ public function sendLowStockEmail(Request $request)
     $products = Product::lowStock()->with('supplier:id,name')->orderBy('quantity')->get();
 
     if ($products->isEmpty()) {
-        return back()->with('success', 'Koi low stock product nahi, email nahi bheji.');
+        return back()->with('success', 'Low stock email queue mein daal di gayi..');
     }
 
-    Mail::to($request->user()->email)->send(new LowStockReport($products));
+    Mail::to($request->user()->email)->queue(new LowStockReport($products));
 
     return back()->with('success', 'Low stock email bhej di gayi.');
 }
