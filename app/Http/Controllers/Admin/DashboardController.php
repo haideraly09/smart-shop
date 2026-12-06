@@ -8,6 +8,8 @@ use App\Models\Product;
 use App\Models\Sale;
 use App\Models\SaleItem;
 use Illuminate\Support\Facades\DB;
+use App\Mail\LowStockReport;
+use Illuminate\Support\Facades\Mail;
 class DashboardController extends Controller
 {
      public function index()
@@ -57,5 +59,19 @@ $lowStockProducts = Product::lowStock()
     'labels', 'values', 'topLabels', 'topValues',
     'lowStockProducts'
 ));
+
+
+}
+public function sendLowStockEmail(Request $request)
+{
+    $products = Product::lowStock()->with('supplier:id,name')->orderBy('quantity')->get();
+
+    if ($products->isEmpty()) {
+        return back()->with('success', 'Koi low stock product nahi, email nahi bheji.');
+    }
+
+    Mail::to($request->user()->email)->send(new LowStockReport($products));
+
+    return back()->with('success', 'Low stock email bhej di gayi.');
 }
 }

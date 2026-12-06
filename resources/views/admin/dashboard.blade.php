@@ -5,6 +5,9 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            @if (session('success'))
+    <div class="mb-4 p-3 bg-green-100 text-green-800 rounded">{{ session('success') }}</div>
+@endif
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
@@ -48,6 +51,10 @@
                     <h3 class="text-sm font-medium text-gray-700">Low stock products</h3>
                     <a href="{{ route('admin.products.index', ['low_stock' => 1]) }}"
                        class="text-sm text-blue-600">Sab dekhein</a>
+                       <form method="POST" action="{{ route('admin.dashboard.low-stock-email') }}">
+    @csrf
+    <button class="text-sm text-blue-600">Email bhejein</button>
+</form>
                 </div>
 
                 <div class="overflow-x-auto">

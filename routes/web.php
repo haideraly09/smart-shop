@@ -40,6 +40,8 @@ Route::middleware(['auth', 'admin'])
     ->except('show')
     ->parameters(['staff' => 'staff']);
 
+    Route::post('/dashboard/low-stock-email', [DashboardController::class, 'sendLowStockEmail'])->name('dashboard.low-stock-email');
+
 
 
 });
