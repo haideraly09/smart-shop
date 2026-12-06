@@ -30,6 +30,51 @@
                 </a>
 
             </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+                <div class="bg-white shadow-sm sm:rounded-lg p-6">
+                    <h3 class="text-sm font-medium text-gray-700 mb-3">Pichle 7 din ki sales</h3>
+                    <canvas id="salesChart" height="120"></canvas>
+                </div>
+
+                <div class="bg-white shadow-sm sm:rounded-lg p-6">
+                    <h3 class="text-sm font-medium text-gray-700 mb-3">Top 5 products (bechi hui quantity)</h3>
+                    <canvas id="topChart" height="120"></canvas>
+                </div>
+            </div>
+
         </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+        new Chart(document.getElementById('salesChart'), {
+            type: 'line',
+            data: {
+                labels: @json($labels),
+                datasets: [{
+                    label: 'Sales',
+                    data: @json($values),
+                    borderColor: '#1f2937',
+                    backgroundColor: 'rgba(31, 41, 55, 0.1)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        });
+
+        new Chart(document.getElementById('topChart'), {
+            type: 'bar',
+            data: {
+                labels: @json($topLabels),
+                datasets: [{
+                    label: 'Bechi hui quantity',
+                    data: @json($topValues),
+                    backgroundColor: '#374151'
+                }]
+            },
+            options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+        });
+    </script>
 </x-app-layout>
