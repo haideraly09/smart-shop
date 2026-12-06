@@ -5,6 +5,8 @@
                 Invoice {{ $sale->invoice_no }}
             </h2>
             <a href="{{ route('sales.index') }}" class="text-gray-600 text-sm">Wapas sales list</a>
+            <a href="{{ route('sales.invoice', $sale) }}"
+   class="px-4 py-2 bg-gray-800 text-white rounded-md text-sm">Invoice download</a>
         </div>
     </x-slot>
 

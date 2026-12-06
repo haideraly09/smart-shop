@@ -11,6 +11,7 @@ use App\Models\Sale;
 use App\Models\StockMovement;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class SaleController extends Controller
 {
@@ -100,5 +101,13 @@ public function show(Sale $sale)
     $sale->load(['user', 'items.product']);
 
     return view('admin.sales.show', compact('sale'));
+}
+public function invoice(Sale $sale)
+{
+    $sale->load(['user', 'items.product']);
+
+    $pdf = Pdf::loadView('admin.sales.invoice', compact('sale'));
+
+    return $pdf->download($sale->invoice_no . '.pdf');
 }
 }
