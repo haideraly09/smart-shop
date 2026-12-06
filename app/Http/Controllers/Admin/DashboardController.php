@@ -46,10 +46,16 @@ $topProducts = SaleItem::select('product_id', DB::raw('SUM(quantity) as sold'))
 
 $topLabels = $topProducts->map(fn ($item) => $item->product->name ?? 'Deleted')->all();
 $topValues = $topProducts->pluck('sold')->map(fn ($v) => (int) $v)->all();
+$lowStockProducts = Product::lowStock()
+    ->with('supplier:id,name')
+    ->orderBy('quantity')
+    ->limit(8)
+    ->get(['id', 'name', 'sku', 'quantity', 'low_stock_limit', 'supplier_id']);
 
    return view('admin.dashboard', compact(
     'todaySales', 'monthSales', 'totalProducts', 'lowStockCount',
-    'labels', 'values', 'topLabels', 'topValues'
+    'labels', 'values', 'topLabels', 'topValues',
+    'lowStockProducts'
 ));
 }
 }

@@ -43,6 +43,49 @@
                 </div>
             </div>
 
+            <div class="bg-white shadow-sm sm:rounded-lg p-6 mt-4">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="text-sm font-medium text-gray-700">Low stock products</h3>
+                    <a href="{{ route('admin.products.index', ['low_stock' => 1]) }}"
+                       class="text-sm text-blue-600">Sab dekhein</a>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="py-2">Product</th>
+                                <th class="py-2">SKU</th>
+                                <th class="py-2">Stock</th>
+                                <th class="py-2">Limit</th>
+                                <th class="py-2">Supplier</th>
+                                <th class="py-2"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($lowStockProducts as $p)
+                                <tr class="border-b">
+                                    <td class="py-2">{{ $p->name }}</td>
+                                    <td class="py-2">{{ $p->sku }}</td>
+                                    <td class="py-2 text-red-600 font-semibold">{{ $p->quantity }}</td>
+                                    <td class="py-2">{{ $p->low_stock_limit }}</td>
+                                    <td class="py-2">{{ $p->supplier->name ?? '-' }}</td>
+                                    <td class="py-2">
+                                        <a href="{{ route('admin.stock.create') }}" class="text-blue-600">Stock In</a>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="py-4 text-center text-gray-500">
+                                        Sab products ka stock theek hai.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
         </div>
     </div>
 
