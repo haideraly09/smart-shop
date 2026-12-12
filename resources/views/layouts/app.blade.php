@@ -29,7 +29,15 @@
 
             <!-- Page Content -->
             <main>
-                {{ $slot }}
+                <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 pt-6">
+        <x-flash-messages />
+    </div>
+    <main>
+    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 pt-6">
+        <x-flash-messages />
+    </div>
+    {{ $slot }}
+</main>
             </main>
         </div>
     </body>
