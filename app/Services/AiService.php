@@ -11,6 +11,9 @@ class AiService
 {
     public function ask(string $system, string $prompt, int $maxTokens = 400): string
     {
+        if (! config('services.ai.enabled')) {
+    throw new RuntimeException('AI abhi band hai.');
+}
         $key   = config('services.gemini.key');
         $model = config('services.gemini.model');
 

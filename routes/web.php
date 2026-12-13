@@ -66,21 +66,20 @@ Route::post('stock', [StockController::class, 'store'])->name('stock.store');
 
 Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
 Route::get('reports/export', [ReportController::class, 'export'])->name('reports.export');
-Route::post('ai/category', [AiController::class, 'category'])
-    ->middleware('throttle:10,1')
-    ->name('ai.category');
-
-
-Route::get('chat', [ChatController::class, 'index'])->name('chat.index');
-Route::post('chat', [ChatController::class, 'ask'])
-    ->middleware('throttle:6,1')
-    ->name('chat.ask');
-
 
 
 Route::post('ai/description', [AiController::class, 'description'])
-    ->middleware('throttle:10,1')
+    ->middleware('throttle:ai')
     ->name('ai.description');
+
+Route::post('ai/category', [AiController::class, 'category'])
+    ->middleware('throttle:ai')
+    ->name('ai.category');
+
+Route::post('chat', [ChatController::class, 'ask'])
+    ->middleware('throttle:ai')
+    ->name('chat.ask');
+
 
           
     });
