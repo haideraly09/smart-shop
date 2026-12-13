@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'gemini' => [
+    'key'   => env('key'),
+    'model' => env('gemini-2.5-flash'),
+],
+
 ];
