@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\SaleController;
 use App\Http\Controllers\Admin\StockController;
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\AiController;
 
 
 Route::get('/', function () {
@@ -64,6 +65,12 @@ Route::post('stock', [StockController::class, 'store'])->name('stock.store');
 
 Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
 Route::get('reports/export', [ReportController::class, 'export'])->name('reports.export');
+
+
+
+Route::post('ai/description', [AiController::class, 'description'])
+    ->middleware('throttle:10,1')
+    ->name('ai.description');
 
           
     });
