@@ -57,6 +57,9 @@
 
                     <div class="mb-4">
                         <label class="block text-sm font-medium text-gray-700">Category</label>
+                        <label class="block text-sm font-medium text-gray-700">Category</label>
+@include('admin.products._ai-category')
+<select name="category_id" ...>
                         <select name="category_id" class="mt-1 border border-gray-300 rounded w-full">
                             <option value="">-- Chunein --</option>
                             @foreach ($categories as $category)

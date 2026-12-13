@@ -56,6 +56,7 @@
 
                     <div class="mb-4">
                         <label class="block text-sm font-medium text-gray-700">Category</label>
+                        @include('admin.products._ai-category')
                         <select name="category_id" class="mt-1 border border-gray-300 rounded w-full">
                             <option value="">-- Chunein --</option>
                             @foreach ($categories as $category)
@@ -104,9 +105,7 @@
 
                     <div class="mb-4">
                         <label class="block text-sm font-medium text-gray-700">Description</label>
-                        <label class="block text-sm font-medium text-gray-700">Description</label>
-@include('admin.products._ai-description')
-<textarea name="description" ...>
+                        @include('admin.products._ai-description')
                         <textarea name="description" rows="4"
                                   class="mt-1 border border-gray-300 rounded w-full">{{ old('description') }}</textarea>
                         @error('description') <p class="text-red-600 text-sm mt-1">{{ $message }}</p> @enderror

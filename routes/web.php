@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\StockController;
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\AiController;
+    use App\Http\Controllers\Admin\ChatController;
 
 
 Route::get('/', function () {
@@ -65,6 +66,15 @@ Route::post('stock', [StockController::class, 'store'])->name('stock.store');
 
 Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
 Route::get('reports/export', [ReportController::class, 'export'])->name('reports.export');
+Route::post('ai/category', [AiController::class, 'category'])
+    ->middleware('throttle:10,1')
+    ->name('ai.category');
+
+
+Route::get('chat', [ChatController::class, 'index'])->name('chat.index');
+Route::post('chat', [ChatController::class, 'ask'])
+    ->middleware('throttle:6,1')
+    ->name('chat.ask');
 
 
 

@@ -45,6 +45,9 @@
                         <x-nav-link :href="route('admin.suppliers.index')" :active="request()->routeIs('admin.suppliers.*')">
                             {{ __('Suppliers') }}
                         </x-nav-link>
+                        <x-nav-link :href="route('admin.chat.index')" :active="request()->routeIs('admin.chat.*')">
+                            {{ __('Assistant') }}
+                        </x-nav-link>
                     @endcan
                 </div>
             </div>
@@ -130,6 +133,9 @@
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('admin.suppliers.index')" :active="request()->routeIs('admin.suppliers.*')">
                     {{ __('Suppliers') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.chat.index')" :active="request()->routeIs('admin.chat.*')">
+                    {{ __('Assistant') }}
                 </x-responsive-nav-link>
             @endcan
         </div>
