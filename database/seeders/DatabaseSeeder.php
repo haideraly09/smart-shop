@@ -19,14 +19,14 @@ class DatabaseSeeder extends Seeder
      */
   public function run(): void
 {
-    User::updateOrCreate(
-        ['email' => 'admin@demo.com'],
-        [
-            'name' => 'Admin',
-            'password' => Hash::make('password'),
-            'role' => 'admin',
-        ]
-    );
+   User::updateOrCreate(
+    ['email' => 'admin@demo.com'],
+    [
+        'name' => 'Admin',
+        'password' => Hash::make(env('ADMIN_PASSWORD', 'password')),
+        'role' => 'admin',
+    ]
+);
     // use App\Models\{Category, Brand, Supplier, Product};  (file ke upar)
 
 $categories = collect(['Electronics', 'Grocery', 'Clothing', 'Stationery', 'Home & Kitchen'])
@@ -45,12 +45,13 @@ Product::factory()->count(100)->make()->each(function ($product) use ($categorie
 });
 
     User::updateOrCreate(
-        ['email' => 'staff@demo.com'],
-        [
-            'name' => 'Staff',
-            'password' => Hash::make('password'),
-            'role' => 'staff',
-        ]
-    );
+    ['email' => 'staff@demo.com'],
+    [
+        'name' => 'Staff',
+        'password' => Hash::make(env('STAFF_PASSWORD', 'password')),
+        'role' => 'staff',
+    ]
+);
+     
 }
 }

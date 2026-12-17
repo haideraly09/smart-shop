@@ -80,6 +80,7 @@ Route::post('chat', [ChatController::class, 'ask'])
     ->middleware('throttle:ai')
     ->name('chat.ask');
 
+    Route::get('/chat', [ChatController::class, 'index'])->name('chat.index');
 
           
     });
